@@ -1,0 +1,112 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 60% 97%;
+    --foreground: 345 25% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 345 25% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 345 25% 14%;
+    --primary: 340 62% 30%;
+    --primary-foreground: 36 60% 97%;
+    --secondary: 270 40% 93%;
+    --secondary-foreground: 340 50% 22%;
+    --muted: 30 30% 93%;
+    --muted-foreground: 345 10% 40%;
+    --accent: 350 80% 94%;
+    --accent-foreground: 340 62% 26%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 55% 30%;
+    --success-foreground: 0 0% 100%;
+    --border: 345 20% 88%;
+    --input: 345 20% 84%;
+    --ring: 340 62% 40%;
+    --radius: 1rem;
+    --brand-burgundy: 340 62% 22%;
+    --brand-rose: 345 70% 62%;
+    --brand-blush: 350 80% 92%;
+    --brand-lavender: 268 55% 80%;
+    --brand-cream: 36 60% 96%;
+    --brand-charcoal: 345 12% 16%;
+    --gradient-hero: radial-gradient(ellipse at 20% 0%, hsl(350 80% 92% / 0.9), transparent 55%),
+      radial-gradient(ellipse at 90% 10%, hsl(268 55% 88% / 0.9), transparent 50%), hsl(var(--background));
+  }
+
+  .dark {
+    --background: 345 22% 8%;
+    --foreground: 36 40% 94%;
+    --card: 345 20% 11%;
+    --card-foreground: 36 40% 94%;
+    --popover: 345 20% 11%;
+    --popover-foreground: 36 40% 94%;
+    --primary: 345 70% 66%;
+    --primary-foreground: 345 30% 10%;
+    --secondary: 270 22% 20%;
+    --secondary-foreground: 268 55% 88%;
+    --muted: 345 14% 17%;
+    --muted-foreground: 345 12% 66%;
+    --accent: 345 30% 20%;
+    --accent-foreground: 350 80% 90%;
+    --destructive: 0 70% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 45% 46%;
+    --success-foreground: 0 0% 8%;
+    --border: 345 14% 20%;
+    --input: 345 14% 24%;
+    --ring: 345 70% 66%;
+    --gradient-hero: radial-gradient(ellipse at 20% 0%, hsl(340 55% 18% / 0.9), transparent 55%),
+      radial-gradient(ellipse at 90% 10%, hsl(268 40% 20% / 0.9), transparent 50%), hsl(var(--background));
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/40 bg-white/60 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+  }
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-burgundy via-brand-rose to-brand-lavender bg-clip-text text-transparent dark:from-brand-rose dark:via-brand-blush dark:to-brand-lavender;
+  }
+  .page-container {
+    @apply mx-auto w-full max-w-6xl px-4 pb-28 pt-6 sm:px-6 md:pb-10;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

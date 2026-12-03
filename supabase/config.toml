@@ -1,0 +1,12 @@
+project_id = "true-lover"
+
+# Every function requires a valid user JWT at the gateway. Each function also re-validates the token with
+# auth.getUser() and checks couple membership itself (defence in depth).
+[functions.ai-assistant]
+verify_jwt = true
+
+[functions.ai-mediator]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
